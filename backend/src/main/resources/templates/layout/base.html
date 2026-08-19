@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8"/>
+    <title layout:title-pattern="$CONTENT_TITLE - Aflami Admin">Aflami Admin</title>
+
+    <!-- Bootstrap + AdminLTE (via webjars) -->
+    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/webjars/AdminLTE/dist/css/adminlte.min.css"/>
+    <link rel="stylesheet" href="/webjars/font-awesome/css/font-awesome.min.css"/>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+    <!-- Navbar -->
+    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+    <!-- Sidebar -->
+    <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+
+    <!-- Contenu de la page (chaque vue remplace ce bloc) -->
+    <div class="content-wrapper">
+        <div class="content p-3" layout:fragment="content">
+            <!-- contenu specifique a chaque page ici -->
+        </div>
+    </div>
+
+    <footer class="main-footer text-center">
+        &copy; 2026 Aflami - Gestion Cinema
+    </footer>
+</div>
+
+<script src="/webjars/jquery/jquery.min.js"></script>
+<script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/webjars/AdminLTE/dist/js/adminlte.min.js"></script>
+</body>
+</html>
