@@ -1,0 +1,28 @@
+<div class="seance-list" *ngIf="seances.length > 0">
+  <div class="seance-card" *ngFor="let seance of seances">
+    <div class="seance-date">
+      <span class="material-icons">event</span>
+      <span>{{ formatDate(seance.dateProjection) }}</span>
+    </div>
+    <div class="seance-time">
+      <div class="time-block">
+        <span class="material-icons">schedule</span>
+        <span>{{ formatTime(seance.heureDebut) }}</span>
+      </div>
+      <span class="time-separator">to</span>
+      <div class="time-block">
+        <span class="material-icons">schedule</span>
+        <span>{{ formatTime(seance.heureFin) }}</span>
+      </div>
+    </div>
+    <div class="seance-room" *ngIf="seance.salle">
+      <span class="material-icons">meeting_room</span>
+      <span>Room {{ seance.salle.numero }} ({{ seance.salle.capacite }} seats)</span>
+    </div>
+  </div>
+</div>
+
+<div class="no-seances" *ngIf="seances.length === 0">
+  <span class="material-icons">event_busy</span>
+  <p>No showtimes available for this film.</p>
+</div>

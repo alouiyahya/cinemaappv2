@@ -1,0 +1,54 @@
+<div class="profile-container">
+  <app-loading-spinner *ngIf="isLoading" message="Loading profile..."></app-loading-spinner>
+
+  <div class="profile-card" *ngIf="!isLoading && user">
+    <div class="profile-header">
+      <span class="material-icons profile-avatar">account_circle</span>
+      <h1>My Profile</h1>
+      <span class="role-badge" [ngClass]="'role-' + user.role.toLowerCase()">{{ user.role }}</span>
+    </div>
+
+    <form class="profile-form" (ngSubmit)="onSave()">
+      <div class="form-group">
+        <label for="firstname">First Name</label>
+        <input
+          id="firstname"
+          type="text"
+          [(ngModel)]="firstname"
+          name="firstname"
+          class="form-control"
+          placeholder="First name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="lastname">Last Name</label>
+        <input
+          id="lastname"
+          type="text"
+          [(ngModel)]="lastname"
+          name="lastname"
+          class="form-control"
+          placeholder="Last name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          name="email"
+          class="form-control"
+          placeholder="Email address"
+        />
+      </div>
+
+      <button type="submit" class="save-btn" [disabled]="isSaving">
+        <span *ngIf="!isSaving">Save Changes</span>
+        <span *ngIf="isSaving">Saving...</span>
+      </button>
+    </form>
+  </div>
+</div>

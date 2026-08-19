@@ -1,0 +1,54 @@
+<div class="rating-form-container">
+  <div class="form-group">
+    <label for="score">Your Rating</label>
+    <!-- Two-way data binding: [(ngModel)]="newRating.score" -->
+    <select id="score" [(ngModel)]="newRating.score" class="form-control">
+      <option *ngFor="let opt of scoreOptions" [ngValue]="opt">{{ opt }}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="commentaire">Comment</label>
+    <!-- Two-way data binding: [(ngModel)]="newRating.commentaire" -->
+    <input
+      id="commentaire"
+      type="text"
+      [(ngModel)]="newRating.commentaire"
+      placeholder="Write your review..."
+      class="form-control"
+    />
+  </div>
+
+  <div class="form-group">
+    <label for="customerId">Customer ID</label>
+    <input
+      id="customerId"
+      type="number"
+      [(ngModel)]="newRating.customerId"
+      placeholder="Your customer ID"
+      class="form-control"
+      min="1"
+    />
+  </div>
+
+  <!-- Event binding: (click)="submitRating()" -->
+  <button
+    class="submit-btn"
+    (click)="submitRating()"
+    [disabled]="isSubmitting"
+  >
+    <span class="material-icons" *ngIf="!isSubmitting">send</span>
+    <span *ngIf="isSubmitting">Submitting...</span>
+    <span *ngIf="!isSubmitting">Submit Rating</span>
+  </button>
+
+  <!-- Success/Error Message -->
+  <div class="submit-feedback success" *ngIf="isSubmitted && submitMessage.includes('success')">
+    <span class="material-icons">check_circle</span>
+    <span>{{ submitMessage }}</span>
+  </div>
+  <div class="submit-feedback error" *ngIf="isSubmitted && submitMessage.includes('Failed')">
+    <span class="material-icons">error</span>
+    <span>{{ submitMessage }}</span>
+  </div>
+</div>

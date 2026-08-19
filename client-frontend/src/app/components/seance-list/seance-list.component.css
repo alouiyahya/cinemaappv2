@@ -1,0 +1,95 @@
+.seance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.seance-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--border-radius);
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  transition: var(--transition);
+}
+
+.seance-card:hover {
+  border-color: var(--primary);
+  background: var(--bg-surface);
+}
+
+.seance-date {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.seance-date .material-icons {
+  color: var(--primary);
+}
+
+.seance-time {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.time-block {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.time-block .material-icons {
+  font-size: 1.1rem;
+  color: var(--accent-gold);
+}
+
+.time-separator {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.seance-room {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  justify-content: flex-end;
+}
+
+.seance-room .material-icons {
+  color: var(--success);
+  font-size: 1.1rem;
+}
+
+.no-seances {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+}
+
+.no-seances .material-icons {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .seance-card {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .seance-room {
+    justify-content: flex-start;
+  }
+}

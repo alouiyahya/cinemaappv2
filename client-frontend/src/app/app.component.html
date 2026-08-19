@@ -1,0 +1,52 @@
+<!-- Navigation Bar — uses routerLink attributes instead of href for SPA navigation -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="material-icons nav-logo">local_movies</span>
+    <!-- routerLink preserves Single Page Application state -->
+    <a routerLink="/films" class="brand-text">{{ title }}</a>
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/films" routerLinkActive="active" class="nav-link" *ngIf="isLoggedIn">
+      <span class="material-icons">movie</span>
+      Catalog
+    </a>
+    <a routerLink="/profile" routerLinkActive="active" class="nav-link" *ngIf="isLoggedIn">
+      <span class="material-icons">person</span>
+      Profile
+    </a>
+    <a routerLink="/login" routerLinkActive="active" class="nav-link" *ngIf="!isLoggedIn">
+      <span class="material-icons">login</span>
+      Login
+    </a>
+    <a routerLink="/login" routerLinkActive="active" class="nav-link" *ngIf="!isLoggedIn">
+      <span class="material-icons">person_add</span>
+      Register
+    </a>
+  </div>
+
+  <div class="nav-user" *ngIf="isLoggedIn">
+    <span class="user-info">
+      <span class="material-icons">account_circle</span>
+      <span>Welcome, {{ currentUser?.firstname }}</span>
+    </span>
+    <span class="admin-badge" *ngIf="isAdmin">ADMIN</span>
+    <button class="logout-btn" (click)="onLogout()">
+      <span class="material-icons">logout</span>
+      Logout
+    </button>
+  </div>
+</nav>
+
+<!-- Toast Notifications -->
+<app-toast></app-toast>
+
+<!-- Route View — renders the active route's component dynamically -->
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="app-footer">
+  <p>&copy; 2026 CineProject &mdash; Cinema Management System</p>
+</footer>

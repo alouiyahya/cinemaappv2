@@ -1,0 +1,143 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <span class="material-icons auth-logo">local_movies</span>
+      <h1>CineProject</h1>
+      <p *ngIf="activeTab === 'login'">Sign in to your account</p>
+      <p *ngIf="activeTab === 'register'">Create a new account</p>
+    </div>
+
+    <!-- Tab Toggle -->
+    <div class="tab-toggle">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'login'"
+        (click)="switchTab('login')"
+      >Login</button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab === 'register'"
+        (click)="switchTab('register')"
+      >Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form" *ngIf="activeTab === 'login'">
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input
+          id="loginEmail"
+          type="email"
+          [(ngModel)]="loginForm.email"
+          placeholder="Enter your email"
+          class="form-control"
+          (keyup.enter)="onLogin()"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input
+          id="loginPassword"
+          type="password"
+          [(ngModel)]="loginForm.password"
+          placeholder="Enter your password"
+          class="form-control"
+          (keyup.enter)="onLogin()"
+        />
+      </div>
+
+      <div class="error-msg" *ngIf="errorMessage">
+        <span class="material-icons">warning</span>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <button class="login-btn" (click)="onLogin()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Sign In</span>
+        <span *ngIf="isLoading">Signing in...</span>
+      </button>
+
+      <div class="toggle-link">
+        <p>Don't have an account? <a (click)="switchTab('register')">Register here</a></p>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-form" *ngIf="activeTab === 'register'">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="regFirstname">First Name</label>
+          <input
+            id="regFirstname"
+            type="text"
+            [(ngModel)]="registerForm.firstname"
+            placeholder="First name"
+            class="form-control"
+          />
+        </div>
+        <div class="form-group">
+          <label for="regLastname">Last Name</label>
+          <input
+            id="regLastname"
+            type="text"
+            [(ngModel)]="registerForm.lastname"
+            placeholder="Last name"
+            class="form-control"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="regEmail">Email</label>
+        <input
+          id="regEmail"
+          type="email"
+          [(ngModel)]="registerForm.email"
+          placeholder="Enter your email"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="regPassword">Password</label>
+        <input
+          id="regPassword"
+          type="password"
+          [(ngModel)]="registerForm.password"
+          placeholder="Choose a password"
+          class="form-control"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="regConfirm">Confirm Password</label>
+        <input
+          id="regConfirm"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          placeholder="Confirm your password"
+          class="form-control"
+          (keyup.enter)="onRegister()"
+        />
+      </div>
+
+      <div class="error-msg" *ngIf="errorMessage">
+        <span class="material-icons">warning</span>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <button class="login-btn" (click)="onRegister()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Create Account</span>
+        <span *ngIf="isLoading">Creating...</span>
+      </button>
+
+      <div class="toggle-link">
+        <p>Already have an account? <a (click)="switchTab('login')">Login here</a></p>
+      </div>
+    </div>
+
+    <div class="auth-footer">
+      <p>Demo: john.doe&#64;example.com / customer123</p>
+    </div>
+  </div>
+</div>
