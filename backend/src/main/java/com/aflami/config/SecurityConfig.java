@@ -52,8 +52,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/api/**").permitAll()
                 // ressources statiques et webjars (css/js/bootstrap/adminLTE)
                 .antMatchers("/webjars/**", "/static/**", "/css/**", "/js/**", "/images/**").permitAll()
-                // page de login accessible sans etre connecte
-                .antMatchers("/login").permitAll()
+                // page de login et register accessibles sans etre connecte
+                .antMatchers("/login", "/register").permitAll()
                 // tout ce qui est /admin/** demande d'etre connecte
                 .antMatchers("/admin/**").authenticated()
                 // le reste (actuator, h2-console, etc.) reste accessible pour le dev
