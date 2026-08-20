@@ -3,41 +3,72 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>Liste des films</title>
+    <title>Liste des films - Aflami Admin</title>
 </head>
 <body>
 <div layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Liste des films</h1>
-        <a th:href="@{/admin/films/new}" class="btn btn-primary">+ Ajouter un film</a>
+    
+    <!-- En-tête de page -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-danger mb-1"><i class="fa-solid fa-film me-2"></i>Liste des films</h2>
+            <p class="text-muted small">Gérez le catalogue des films de la plateforme Aflami.</p>
+        </div>
+        <a th:href="@{/admin/films/new}" class="btn btn-danger px-3 shadow-sm">
+            <i class="fa-solid fa-plus-circle me-1"></i> Ajouter un film
+        </a>
     </div>
 
-    <table class="table table-striped table-bordered bg-white">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Titre</th>
-            <th>Duree</th>
-            <th>Annee</th>
-            <th>Genre</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="film : ${films}">
-            <td th:text="${film.id}"></td>
-            <td th:text="${film.titre}"></td>
-            <td th:text="${film.duree} + ' min'"></td>
-            <td th:text="${film.annee}"></td>
-            <td th:text="${film.genre != null ? film.genre.libelle : '-'}"></td>
-            <td>
-                <a th:href="@{/admin/films/edit/{id}(id=${film.id})}" class="btn btn-sm btn-warning">Modifier</a>
-                <a th:href="@{/admin/films/delete/{id}(id=${film.id})}" class="btn btn-sm btn-danger"
-                   onclick="return confirm('Supprimer ce film ?');">Supprimer</a>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+    <!-- Tableau stylisé -->
+    <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark bg-danger text-white">
+                        <tr>
+                            <th class="py-3 ps-3">ID</th>
+                            <th class="py-3">Titre</th>
+                            <th class="py-3">Durée</th>
+                            <th class="py-3">Année</th>
+                            <th class="py-3">Genre</th>
+                            <th class="py-3 text-end pe-3">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="film : ${films}">
+                            <td class="ps-3 fw-bold text-secondary" th:text="${film.id}"></td>
+                            <td>
+                                <span class="fw-semibold text-dark" th:text="${film.titre}"></span>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border px-2 py-1" th:text="${film.duree} + ' min'"></span>
+                            </td>
+                            <td th:text="${film.annee}"></td>
+                            <td>
+                                <span class="badge bg-danger bg-opacity-10 text-danger" th:text="${film.genre != null ? film.genre.libelle : '-'}"></span>
+                            </td>
+                            <td class="text-end pe-3">
+                                <a th:href="@{/admin/films/edit/{id}(id=${film.id})}" class="btn btn-sm btn-outline-primary me-1" title="Modifier">
+                                    <i class="fa-solid fa-pen-to-square"></i> Modifier
+                                </a>
+                                <a th:href="@{/admin/films/delete/{id}(id=${film.id})}" class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Voulez-vous vraiment supprimer ce film ?');" title="Supprimer">
+                                    <i class="fa-solid fa-trash-can"></i> Supprimer
+                                </a>
+                            </td>
+                        </tr>
+                        <!-- Cas si la liste est vide -->
+                        <tr th:if="${#lists.isEmpty(films)}">
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                Aucun film trouvé dans la base de données.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
 </div>
 </body>
 </html>

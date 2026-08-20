@@ -3,35 +3,61 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/base}">
 <head>
-    <title>Formulaire film</title>
+    <title th:text="${film.id} != null ? 'Modifier le film' : 'Ajouter un film'"></title>
 </head>
 <body>
 <div layout:fragment="content">
-    <h1 th:text="${film.id} != null ? 'Modifier le film' : 'Ajouter un film'"></h1>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            
+            <!-- Card Formulaire -->
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body p-4">
+                    
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold text-danger" th:text="${film.id} != null ? '✏️ Modifier le film' : '🎬 Ajouter un nouveau film'"></h3>
+                        <p class="text-muted small">Remplissez les informations ci-dessous</p>
+                    </div>
 
-    <form th:action="@{/admin/films/save}" th:object="${film}" method="post" class="bg-white p-4 rounded">
-        <input type="hidden" th:field="*{id}"/>
+                    <form th:action="@{/admin/films/save}" th:object="${film}" method="post">
+                        <input type="hidden" th:field="*{id}"/>
 
-        <div class="form-group mb-2">
-            <label>Titre</label>
-            <input type="text" th:field="*{titre}" class="form-control" required/>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary small">Titre du film</label>
+                            <input type="text" th:field="*{titre}" class="form-control" placeholder="Ex: Inception" required/>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-secondary small">Durée (min)</label>
+                                <input type="number" th:field="*{duree}" class="form-control" placeholder="Ex: 120" required/>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-secondary small">Année de sortie</label>
+                                <input type="number" th:field="*{annee}" class="form-control" placeholder="Ex: 2026" required/>
+                            </div>
+                        </div>
+
+                        <!-- TODO: selects pour genre, nationalite, realisateur, acteurs -->
+
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+                            <a th:href="@{/admin/films}" class="btn btn-light border px-4">
+                                <i class="fa-solid fa-arrow-left me-1"></i> Annuler
+                            </a>
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="fa-solid fa-check me-1"></i> Enregistrer
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
         </div>
+    </div>
 
-        <div class="form-group mb-2">
-            <label>Duree (min)</label>
-            <input type="number" th:field="*{duree}" class="form-control" required/>
-        </div>
-
-        <div class="form-group mb-2">
-            <label>Annee</label>
-            <input type="number" th:field="*{annee}" class="form-control" required/>
-        </div>
-
-        <!-- TODO: selects pour genre, nationalite, realisateur, acteurs (a brancher sur les repositories correspondants) -->
-
-        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
-        <a th:href="@{/admin/films}" class="btn btn-secondary mt-2">Annuler</a>
-    </form>
 </div>
 </body>
 </html>

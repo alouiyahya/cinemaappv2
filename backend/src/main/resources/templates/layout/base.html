@@ -3,12 +3,34 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
     <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title layout:title-pattern="$CONTENT_TITLE - Aflami Admin">Aflami Admin</title>
 
-    <!-- Bootstrap + AdminLTE (via webjars) -->
-    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="/webjars/AdminLTE/dist/css/adminlte.min.css"/>
-    <link rel="stylesheet" href="/webjars/font-awesome/css/font-awesome.min.css"/>
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <!-- AdminLTE CSS CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    
+    <style>
+        /* تخصيص الثيم الأحمر والأبيض الخاص بـ Aflami */
+        [class*=sidebar-dark-] {
+            background-color: #212529 !important;
+        }
+        .sidebar-dark-primary .nav-sidebar>.nav-item>.nav-link.active, 
+        .sidebar-light-primary .nav-sidebar>.nav-item>.nav-link.active {
+            background-color: #d32f2f !important;
+            color: #fff !important;
+        }
+        .brand-link {
+            border-bottom: 1px solid #4f5962 !important;
+        }
+        .brand-link span {
+            color: #ffffff;
+            font-weight: 700;
+        }
+    </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
@@ -19,20 +41,23 @@
     <!-- Sidebar -->
     <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
 
-    <!-- Contenu de la page (chaque vue remplace ce bloc) -->
+    <!-- Contenu de la page -->
     <div class="content-wrapper">
-        <div class="content p-3" layout:fragment="content">
+        <div class="content p-4" layout:fragment="content">
             <!-- contenu specifique a chaque page ici -->
         </div>
     </div>
 
-    <footer class="main-footer text-center">
-        &copy; 2026 Aflami - Gestion Cinema
+    <footer class="main-footer text-center text-muted small">
+        <strong>&copy; 2026 Aflami - Gestion Cinema.</strong> Tous droits réservés.
     </footer>
 </div>
 
-<script src="/webjars/jquery/jquery.min.js"></script>
-<script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/webjars/AdminLTE/dist/js/adminlte.min.js"></script>
+<!-- jQuery CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<!-- Bootstrap 4/5 Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AdminLTE App JS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
 </body>
 </html>
