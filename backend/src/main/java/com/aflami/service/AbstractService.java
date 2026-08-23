@@ -1,17 +1,16 @@
 package com.aflami.service;
 
 
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import com.aflami.exception.ResourceNotFoundException;
 import com.aflami.model.AbstractModel;
 
 import java.io.Serializable;
 import java.util.List;
-import java.util.Optional;
 
 public abstract class AbstractService<T extends AbstractModel<Long>, Long extends Serializable> {
 
@@ -21,7 +20,7 @@ public abstract class AbstractService<T extends AbstractModel<Long>, Long extend
     public Page<T> getList(Integer pageNumber) {
         PageRequest pageRequest =
                 PageRequest.of(pageNumber - 1, PAGE_SIZE, Sort.Direction.ASC, "id");
-        
+
         return getRepository().findAll(pageRequest);
     }
 
@@ -30,25 +29,29 @@ public abstract class AbstractService<T extends AbstractModel<Long>, Long extend
     }
 
     public T get(Long id) {
-        Optional<T> entityOpt = getRepository().findById(id);
-        T entity = entityOpt.get();
-        return entity;
+        return getRepository().findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Ressource introuvable (id=" + id + ")"));
     }
 
+    /**
+     * Supprime l'entite. Une contrainte d'integrite (entite encore referencee ailleurs)
+     * n'est pas absorbee ici : elle remonte pour que l'appelant puisse afficher
+     * un message adapte au contexte (ex: "ce genre est encore utilise par des films").
+     */
     public void delete(Long id) {
-        try {
-            getRepository().deleteById(id);
-        } catch (EmptyResultDataAccessException e) {
-        	System.out.println("\n************ Erreur de suppression avec ID = "+id+"\n"+e);
+        if (!getRepository().existsById(id)) {
+            throw new ResourceNotFoundException("Ressource introuvable (id=" + id + ")");
         }
+        getRepository().deleteById(id);
     }
 
-    public void update(T entity) {
-        Optional<T> getEntityOpt = getRepository().findById(entity.getId());
-        T getEntity = getEntityOpt.get();
-        getRepository().save(entity);
+    public T update(T entity) {
+        if (entity.getId() == null || !getRepository().existsById(entity.getId())) {
+            throw new ResourceNotFoundException("Ressource introuvable (id=" + entity.getId() + ")");
+        }
+        return getRepository().save(entity);
     }
-    
+
     public List<T> getListAll() {
         return getRepository().findAll();
     }

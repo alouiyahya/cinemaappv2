@@ -4,30 +4,31 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.repository.CrudRepository;
-import org.springframework.data.rest.core.annotation.RepositoryRestResource;
 import org.springframework.stereotype.Repository;
-import org.springframework.web.bind.annotation.CrossOrigin;
 
-import com.aflami.dto.FilmRating;
-import com.aflami.dto.FilmRatingPk;
+import com.aflami.model.FilmRating;
+import com.aflami.model.FilmRatingPk;
 
-@CrossOrigin("http://localhost:4200")
+/**
+ * Notes (ratings) laissees par les clients sur les films.
+ * Non exposee via l'API generique : consultee uniquement via RatingApiController.
+ */
 @Repository
-@RepositoryRestResource(exported = false)
 public interface FilmRatingRepository extends CrudRepository<FilmRating, FilmRatingPk>{
-	 /**
-     * Lookup all the FilmRatings for a tour.
+
+    /**
+     * Recherche toutes les notes pour un film donne.
      *
-     * @param filmId is the tour Identifier
-     * @return a List of any found FilmRatings
+     * @param filmId identifiant du film
+     * @return la liste des notes trouvees
      */
     List<FilmRating> findByPkFilmId(Long filmId);
 
     /**
-     * Lookup a TourRating by the TourId and Customer Id
-     * @param filmId tour identifier
-     * @param customerId customer identifier
-     * @return Optional of found FilmRatings.
+     * Recherche la note d'un client precis pour un film precis.
+     * @param filmId identifiant du film
+     * @param customerId identifiant du client
+     * @return la note si elle existe
      */
-    Optional<FilmRating> findByPkFilmIdAndPkCustomerId(Long tourId, Long customerId);
+    Optional<FilmRating> findByPkFilmIdAndPkCustomerId(Long filmId, Long customerId);
 }

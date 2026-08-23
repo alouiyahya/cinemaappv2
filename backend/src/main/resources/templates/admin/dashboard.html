@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Tableau de bord</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1 class="mb-4">Tableau de bord</h1>
+
+    <div class="row">
+        <div class="col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/films}" class="card text-decoration-none text-dark shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fa fa-film fa-2x mb-2 text-primary"></i>
+                    <h3 th:text="${nbFilms}">0</h3>
+                    <p class="mb-0">Films</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/genres}" class="card text-decoration-none text-dark shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fa fa-tags fa-2x mb-2 text-primary"></i>
+                    <h3 th:text="${nbGenres}">0</h3>
+                    <p class="mb-0">Genres</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/salles}" class="card text-decoration-none text-dark shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fa fa-building fa-2x mb-2 text-primary"></i>
+                    <h3 th:text="${nbSalles}">0</h3>
+                    <p class="mb-0">Salles</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/seances}" class="card text-decoration-none text-dark shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fa fa-calendar fa-2x mb-2 text-primary"></i>
+                    <h3 th:text="${nbSeances}">0</h3>
+                    <p class="mb-0">Seances</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/personnes}" class="card text-decoration-none text-dark shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fa fa-users fa-2x mb-2 text-primary"></i>
+                    <h3 th:text="${nbPersonnes}">0</h3>
+                    <p class="mb-0">Acteurs / Realisateurs</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/nationalites}" class="card text-decoration-none text-dark shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fa fa-flag fa-2x mb-2 text-primary"></i>
+                    <h3 th:text="${nbNationalites}">0</h3>
+                    <p class="mb-0">Nationalites</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a th:href="@{/admin/medias}" class="btn btn-outline-secondary">
+            <i class="fa fa-photo"></i> Gerer les medias (affiches, videos...)
+        </a>
+    </div>
+</div>
+</body>
+</html>

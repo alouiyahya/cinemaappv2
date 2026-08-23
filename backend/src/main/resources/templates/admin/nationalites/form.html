@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Formulaire nationalite</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1 th:text="${nationalite.id} != null ? 'Modifier la nationalite' : 'Ajouter une nationalite'"></h1>
+
+    <form th:action="@{/admin/nationalites/save}" th:object="${nationalite}" method="post" class="bg-white p-4 rounded shadow-sm" style="max-width: 500px;">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group mb-3">
+            <label>Libelle</label>
+            <input type="text" th:field="*{libelle}" class="form-control" required maxlength="50"/>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
+        <a th:href="@{/admin/nationalites}" class="btn btn-secondary mt-2">Annuler</a>
+    </form>
+</div>
+</body>
+</html>

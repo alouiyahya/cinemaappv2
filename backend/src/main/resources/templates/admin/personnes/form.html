@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Formulaire personne</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1 th:text="${personne.id} != null ? 'Modifier la personne' : 'Ajouter une personne'"></h1>
+
+    <form th:action="@{/admin/personnes/save}" th:object="${personne}" method="post" class="bg-white p-4 rounded shadow-sm" style="max-width: 600px;">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="row">
+            <div class="form-group col-md-6 mb-3">
+                <label>Nom</label>
+                <input type="text" th:field="*{nom}" class="form-control" required maxlength="50"/>
+            </div>
+            <div class="form-group col-md-6 mb-3">
+                <label>Prenom</label>
+                <input type="text" th:field="*{prenom}" class="form-control" required maxlength="50"/>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Type</label>
+            <select th:field="*{typePersonne}" class="form-control" required>
+                <option value="">-- Choisir --</option>
+                <option th:each="t : ${typesPersonne}" th:value="${t}" th:text="${t}"></option>
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Date de naissance</label>
+            <input type="date" th:field="*{dateNaissance}" class="form-control"/>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Nationalite</label>
+            <select name="nationaliteId" class="form-control">
+                <option value="">-- Aucune --</option>
+                <option th:each="n : ${nationalites}"
+                        th:value="${n.id}"
+                        th:text="${n.libelle}"
+                        th:selected="${personne.nationalite != null and personne.nationalite.id == n.id}"></option>
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Photo (URL)</label>
+            <input type="text" th:field="*{photo}" class="form-control" maxlength="100" placeholder="/uploads/photo.jpg"/>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
+        <a th:href="@{/admin/personnes}" class="btn btn-secondary mt-2">Annuler</a>
+    </form>
+</div>
+</body>
+</html>

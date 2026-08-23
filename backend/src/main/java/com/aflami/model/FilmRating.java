@@ -1,4 +1,4 @@
-package com.aflami.dto;
+package com.aflami.model;
 
 import javax.persistence.Entity;
 import javax.persistence.EmbeddedId;

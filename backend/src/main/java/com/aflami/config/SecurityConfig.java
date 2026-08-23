@@ -2,6 +2,8 @@ package com.aflami.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -9,12 +11,28 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.AuthenticationEntryPoint;
+import org.springframework.security.web.authentication.DelegatingAuthenticationEntryPoint;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.util.matcher.RequestMatcher;
+
+import java.util.LinkedHashMap;
 
 /**
  * Configuration de securite :
- * - /api/**       -> ouvert, pas d'authentification (consomme par Angular)
- * - /admin/**     -> proteges, necessite un login (formulaire, espace admin Thymeleaf)
- * - le reste      -> accessible librement (login, css/js, webjars...)
+ * - /admin/**            -> espace Thymeleaf, necessite un login avec ROLE_ADMIN
+ * - /api/**  (GET)        -> lecture publique, consommee par Angular (catalogue, seances...)
+ * - /api/customers (POST) -> inscription client, publique
+ * - /api/films/{id}/ratings (POST) -> notation client, publique
+ * - /api/** (POST/PUT/DELETE, le reste) -> reserve a ROLE_ADMIN
+ * - le reste             -> accessible librement (login, css/js, webjars...)
+ *
+ * L'API est CSRF-exempt car elle n'est pas pilotee par un formulaire de session
+ * (Angular n'a pas de session/cookie de connexion) ; les ecritures d'admin sur l'API
+ * restent protegees par l'authentification (ROLE_ADMIN), la gestion d'admin passant
+ * normalement par les formulaires Thymeleaf (proteges par CSRF, cf. /admin/**).
  */
 @Configuration
 @EnableWebSecurity
@@ -39,29 +57,50 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         auth.authenticationProvider(provider);
     }
 
+    /**
+     * Un appel /api/** non authentifie doit recevoir un 401 JSON (pour Angular),
+     * pas une redirection HTML vers /login : ce login n'a de sens que pour l'espace admin.
+     * On construit explicitement le point d'entree par defaut (redirection vers /login)
+     * pour ne pas perdre le comportement normal de formLogin() sur /admin/**.
+     */
+    private AuthenticationEntryPoint entryPoint() {
+        LinkedHashMap<RequestMatcher, AuthenticationEntryPoint> mapping = new LinkedHashMap<>();
+        mapping.put(new AntPathRequestMatcher("/api/**"), new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED));
+        DelegatingAuthenticationEntryPoint delegate = new DelegatingAuthenticationEntryPoint(mapping);
+        delegate.setDefaultEntryPoint(new LoginUrlAuthenticationEntryPoint("/login"));
+        return delegate;
+    }
+
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http
             .cors()
             .and()
-            // l'API est stateless et consommee par Angular : pas besoin de CSRF dessus
             .csrf().ignoringAntMatchers("/api/**")
             .and()
+            .exceptionHandling()
+                .authenticationEntryPoint(entryPoint())
+            .and()
             .authorizeRequests()
-                // API REST (Angular) : totalement ouverte, pas d'authentification
-                .antMatchers("/api/**").permitAll()
                 // ressources statiques et webjars (css/js/bootstrap/adminLTE)
-                .antMatchers("/webjars/**", "/static/**", "/css/**", "/js/**", "/images/**").permitAll()
+                .antMatchers("/webjars/**", "/static/**", "/css/**", "/js/**", "/images/**", "/uploads/**").permitAll()
                 // page de login accessible sans etre connecte
                 .antMatchers("/login").permitAll()
-                // tout ce qui est /admin/** demande d'etre connecte
-                .antMatchers("/admin/**").authenticated()
-                // le reste (actuator, h2-console, etc.) reste accessible pour le dev
+                // API publique : inscription client et notation, ouvertes sans authentification
+                .antMatchers(HttpMethod.POST, "/api/customers").permitAll()
+                .antMatchers(HttpMethod.POST, "/api/films/*/ratings").permitAll()
+                // API publique : toute la lecture (catalogue, details, seances...) pour Angular
+                .antMatchers(HttpMethod.GET, "/api/**").permitAll()
+                // API restante (creation/modification/suppression) : reservee a l'admin
+                .antMatchers("/api/**").hasRole("ADMIN")
+                // tout ce qui est /admin/** demande d'etre connecte en tant qu'admin
+                .antMatchers("/admin/**").hasRole("ADMIN")
+                // le reste (actuator, etc.) reste accessible pour le dev
                 .anyRequest().permitAll()
             .and()
             .formLogin()
                 .loginPage("/login")
-                .defaultSuccessUrl("/admin/films", true)
+                .defaultSuccessUrl("/admin", true)
                 .permitAll()
             .and()
             .logout()

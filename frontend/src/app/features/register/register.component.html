@@ -1,0 +1,39 @@
+<div class="page-container narrow">
+  <mat-card *ngIf="currentCustomer() as customer">
+    <mat-card-content>
+      <h1>Mon compte</h1>
+      <p>Connecte en tant que <strong>{{ customer.firstname }} {{ customer.lastname }}</strong> ({{ customer.email }})</p>
+      <button mat-stroked-button (click)="signOut()">Se deconnecter</button>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card *ngIf="!currentCustomer()">
+    <mat-card-content>
+      <h1>Inscription</h1>
+      <p>
+        Inscrivez-vous pour pouvoir noter les films. Il n'y a pas de mot de passe : votre
+        email sert simplement a vous retrouver.
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="register-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Prenom</mat-label>
+          <input matInput formControlName="firstname" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nom</mat-label>
+          <input matInput formControlName="lastname" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" required />
+          <mat-error *ngIf="form.controls.email.hasError('email')">Email invalide</mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit">S'inscrire</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

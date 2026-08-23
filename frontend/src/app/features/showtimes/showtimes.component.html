@@ -1,0 +1,24 @@
+<div class="page-container">
+  <h1>Seances a venir</h1>
+
+  <div *ngIf="loading()" class="empty-state">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading() && groups().length === 0" class="empty-state">
+    Aucune seance programmee pour le moment.
+  </div>
+
+  <div *ngFor="let group of groups()" class="date-group">
+    <h2>{{ group.date }}</h2>
+    <mat-list>
+      <mat-list-item *ngFor="let s of group.seances">
+        <a [routerLink]="['/films', s.film.id]" *ngIf="s.film">{{ s.film.titre }}</a>
+        <span *ngIf="!s.film">Film supprime</span>
+        — {{ s.heureDebut }} a {{ s.heureFin }}
+        <span *ngIf="s.salle"> (Salle {{ s.salle.numero }})</span>
+      </mat-list-item>
+    </mat-list>
+    <mat-divider></mat-divider>
+  </div>
+</div>

@@ -4,6 +4,8 @@ import lombok.*;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotBlank;
 import java.util.Date;
 
 @Entity
@@ -15,12 +17,16 @@ public class Customers extends AbstractModel<Long> {
 
     private static final long serialVersionUID = 8782235776211455065L;
 
+	@NotBlank
 	@Column(nullable = false, length = 40)
     private String firstname;
 
+    @NotBlank
     @Column(nullable = false, length = 40)
     private String lastname;
-    
+
+    @NotBlank
+    @Email
     @Column(nullable = false, unique = true)
     private String email;
 

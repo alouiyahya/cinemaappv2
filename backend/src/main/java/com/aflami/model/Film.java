@@ -35,7 +35,10 @@ public class Film extends AbstractModel<Long>{
 
 	@Column(nullable = false, length = 50)
     private String titre;
-	
+
+	@Column(length = 2000)
+	private String synopsis;
+
 	@Column(nullable = false)
     private int duree;
 
@@ -67,8 +70,9 @@ public class Film extends AbstractModel<Long>{
     @JsonIgnore
 	private List<Seance> seances;
     
+    // Pas de @JsonIgnore ici : le catalogue Angular a besoin des medias (affiche/poster) du film.
+    // Cote Media, film est ignore pour eviter la recursion infinie Film -> medias -> Media -> film -> ...
     @OneToMany(mappedBy = "film", cascade = {CascadeType.ALL}, orphanRemoval = true)
-    @JsonIgnore
     @LazyCollection(LazyCollectionOption.FALSE)
 	private List<Media> medias;
     

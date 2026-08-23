@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Formulaire media</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1 th:text="${media.id} != null ? 'Modifier le media' : 'Ajouter un media'"></h1>
+
+    <form th:action="@{/admin/medias/save}" method="post" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm" style="max-width: 600px;">
+        <input type="hidden" name="id" th:value="${media.id}"/>
+
+        <div class="form-group mb-3">
+            <label>Film</label>
+            <select name="filmId" class="form-control" required>
+                <option value="">-- Choisir un film --</option>
+                <option th:each="f : ${films}"
+                        th:value="${f.id}"
+                        th:text="${f.titre}"
+                        th:selected="${media.film != null and media.film.id == f.id}"></option>
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Type</label>
+            <select name="typeMedia" class="form-control" required>
+                <option value="">-- Choisir --</option>
+                <option th:each="t : ${typesMedia}" th:value="${t}" th:text="${t}"
+                        th:selected="${media.typeMedia == t}"></option>
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Fichier a uploader</label>
+            <input type="file" name="file" class="form-control-file d-block"/>
+            <small class="form-text text-muted">Ou laissez vide et indiquez une URL ci-dessous.</small>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>URL du media</label>
+            <input type="text" name="mediaUrl" th:value="${media.media}" class="form-control" maxlength="100" placeholder="https://..."/>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
+        <a th:href="@{/admin/medias}" class="btn btn-secondary mt-2">Annuler</a>
+    </form>
+</div>
+</body>
+</html>

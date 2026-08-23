@@ -1,0 +1,37 @@
+<div class="page-container">
+  <h1>Catalogue des films</h1>
+
+  <mat-form-field appearance="outline" class="genre-filter">
+    <mat-label>Filtrer par genre</mat-label>
+    <mat-select [value]="selectedGenreId()" (selectionChange)="selectedGenreId.set($event.value)">
+      <mat-option [value]="null">Tous les genres</mat-option>
+      <mat-option *ngFor="let genre of genres()" [value]="genre.id">{{ genre.libelle }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <div *ngIf="loading()" class="empty-state">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading() && filteredFilms().length === 0" class="empty-state">
+    Aucun film ne correspond a ce filtre pour le moment.
+  </div>
+
+  <div class="film-grid" *ngIf="!loading()">
+    <a class="film-card-link" *ngFor="let film of filteredFilms()" [routerLink]="['/films', film.id]">
+      <mat-card class="film-card">
+        <div class="poster" [class.no-poster]="!posterOf(film)">
+          <img *ngIf="posterOf(film) as poster" [src]="poster" [alt]="film.titre" />
+          <span *ngIf="!posterOf(film)">🎬</span>
+        </div>
+        <mat-card-content>
+          <h3>{{ film.titre }}</h3>
+          <p class="meta">{{ film.annee }} · {{ film.duree }} min</p>
+          <mat-chip-set *ngIf="film.genre">
+            <mat-chip>{{ film.genre.libelle }}</mat-chip>
+          </mat-chip-set>
+        </mat-card-content>
+      </mat-card>
+    </a>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Formulaire seance</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h1 th:text="${seance.id} != null ? 'Modifier la seance' : 'Ajouter une seance'"></h1>
+
+    <div th:if="${films.empty} or ${salles.empty}" class="alert alert-warning">
+        Il faut au moins un film et une salle avant de pouvoir programmer une seance.
+    </div>
+
+    <form th:action="@{/admin/seances/save}" th:object="${seance}" method="post" class="bg-white p-4 rounded shadow-sm" style="max-width: 600px;">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group mb-3">
+            <label>Film</label>
+            <select name="filmId" class="form-control" required>
+                <option value="">-- Choisir un film --</option>
+                <option th:each="f : ${films}"
+                        th:value="${f.id}"
+                        th:text="${f.titre}"
+                        th:selected="${seance.film != null and seance.film.id == f.id}"></option>
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Salle</label>
+            <select name="salleId" class="form-control" required>
+                <option value="">-- Choisir une salle --</option>
+                <option th:each="s : ${salles}"
+                        th:value="${s.id}"
+                        th:text="'Salle ' + ${s.numero} + ' (' + ${s.capacite} + ' places)'"
+                        th:selected="${seance.salle != null and seance.salle.id == s.id}"></option>
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label>Date de projection</label>
+            <input type="date" th:field="*{dateProjection}" class="form-control" required/>
+        </div>
+
+        <div class="row">
+            <div class="form-group col-md-6 mb-3">
+                <label>Heure de debut</label>
+                <input type="time" th:field="*{heureDebut}" class="form-control" required/>
+            </div>
+            <div class="form-group col-md-6 mb-3">
+                <label>Heure de fin</label>
+                <input type="time" th:field="*{heureFin}" class="form-control" required/>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
+        <a th:href="@{/admin/seances}" class="btn btn-secondary mt-2">Annuler</a>
+    </form>
+</div>
+</body>
+</html>

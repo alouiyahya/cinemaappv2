@@ -1,0 +1,74 @@
+<div class="page-container">
+  <div *ngIf="loading()" class="empty-state">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading() && !film()" class="empty-state">
+    Ce film est introuvable.
+    <br />
+    <a mat-button routerLink="/">Retour au catalogue</a>
+  </div>
+
+  <ng-container *ngIf="film() as f">
+    <a mat-button routerLink="/">&larr; Retour au catalogue</a>
+
+    <div class="detail-layout">
+      <div class="poster" [class.no-poster]="!posterOf(f)">
+        <img *ngIf="posterOf(f) as poster" [src]="poster" [alt]="f.titre" />
+        <span *ngIf="!posterOf(f)">🎬</span>
+      </div>
+
+      <div class="info">
+        <h1>{{ f.titre }}</h1>
+        <p class="meta">
+          {{ f.annee }} · {{ f.duree }} min
+          <span *ngIf="f.nationalite"> · {{ f.nationalite.libelle }}</span>
+        </p>
+
+        <mat-chip-set *ngIf="f.genre">
+          <mat-chip>{{ f.genre.libelle }}</mat-chip>
+        </mat-chip-set>
+
+        <p class="synopsis">{{ f.synopsis || 'Aucun synopsis disponible.' }}</p>
+
+        <p *ngIf="f.realisateur"><strong>Realisateur :</strong> {{ f.realisateur.prenom }} {{ f.realisateur.nom }}</p>
+        <p *ngIf="f.acteurs?.length">
+          <strong>Avec :</strong>
+          {{ castNames(f) }}
+        </p>
+
+        <div class="rating-block">
+          <h3>
+            Note du public
+            <span *ngIf="ratingSummary() as r">
+              — {{ r.count > 0 ? (r.average | number: '1.1-1') + '/5 (' + r.count + ' avis)' : 'aucun avis pour le moment' }}
+            </span>
+          </h3>
+
+          <div *ngIf="isRegistered; else needRegister" class="stars">
+            <button mat-icon-button *ngFor="let s of stars" (click)="rate(s)" [attr.aria-label]="'Noter ' + s">
+              <mat-icon>star</mat-icon>
+            </button>
+          </div>
+          <ng-template #needRegister>
+            <p>
+              <a mat-stroked-button routerLink="/inscription">Inscrivez-vous</a>
+              pour pouvoir noter ce film.
+            </p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+
+    <h2>Seances</h2>
+    <mat-list *ngIf="seances().length > 0; else noSeances">
+      <mat-list-item *ngFor="let s of seances()">
+        {{ s.dateProjection }} — {{ s.heureDebut }} a {{ s.heureFin }}
+        <span *ngIf="s.salle"> (Salle {{ s.salle.numero }})</span>
+      </mat-list-item>
+    </mat-list>
+    <ng-template #noSeances>
+      <p class="empty-state">Aucune seance programmee pour ce film pour le moment.</p>
+    </ng-template>
+  </ng-container>
+</div>

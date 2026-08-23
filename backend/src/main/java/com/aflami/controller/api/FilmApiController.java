@@ -1,7 +1,9 @@
 package com.aflami.controller.api;
 
 import com.aflami.model.Film;
+import com.aflami.model.Seance;
 import com.aflami.service.FilmService;
+import com.aflami.service.SeanceService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +21,9 @@ public class FilmApiController {
 
     @Autowired
     private FilmService filmService;
+
+    @Autowired
+    private SeanceService seanceService;
 
     // GET /api/films -> liste complete des films
     @GetMapping
@@ -42,8 +47,14 @@ public class FilmApiController {
     @PutMapping("/{id}")
     public Film updateFilm(@PathVariable Long id, @RequestBody Film film) {
         film.setId(id);
-        filmService.update(film);
-        return film;
+        return filmService.update(film);
+    }
+
+    // GET /api/films/{id}/seances -> seances (horaires) du film, pour la page de detail Angular
+    @GetMapping("/{id}/seances")
+    public List<Seance> getSeancesForFilm(@PathVariable Long id) {
+        filmService.get(id); // 404 si le film n'existe pas
+        return seanceService.getSeancesForFilm(id);
     }
 
     // DELETE /api/films/{id} -> supprimer un film

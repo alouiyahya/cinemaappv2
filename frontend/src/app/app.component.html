@@ -1,0 +1,12 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="brand">🎬 Aflami</span>
+  <span class="spacer"></span>
+  <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Films</a>
+  <a mat-button routerLink="/seances" routerLinkActive="active">Seances</a>
+  <a mat-button routerLink="/inscription" routerLinkActive="active">
+    <mat-icon>person</mat-icon>
+    Mon compte
+  </a>
+</mat-toolbar>
+
+<router-outlet></router-outlet>

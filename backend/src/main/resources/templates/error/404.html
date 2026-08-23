@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Page introuvable - Aflami</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css"/>
+</head>
+<body class="bg-light">
+<div class="container d-flex flex-column align-items-center justify-content-center text-center" style="height:100vh;">
+    <h1 class="display-4">🎬 404</h1>
+    <p class="lead" th:text="${message} ?: 'La page ou la ressource demandee est introuvable.'">
+        La page ou la ressource demandee est introuvable.
+    </p>
+    <a th:href="@{/admin}" class="btn btn-primary mt-3">Retour au tableau de bord</a>
+</div>
+</body>
+</html>

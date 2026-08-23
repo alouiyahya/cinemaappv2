@@ -25,4 +25,12 @@ public class SeanceService extends AbstractService<Seance, Long> {
     	return seanceRepository.findByDateProjection(date);
     }
 
+    public List<Seance> getSeancesForFilm(Long filmId) {
+        return seanceRepository.findByFilm_IdOrderByDateProjectionAscHeureDebutAsc(filmId);
+    }
+
+    public List<Seance> getAllOrderedByDate() {
+        return seanceRepository.findAllByOrderByDateProjectionAscHeureDebutAsc();
+    }
+
 }
