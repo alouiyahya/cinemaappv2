@@ -1,0 +1,46 @@
+<!-- Film Card — click triggers @Output() event to parent -->
+<div class="film-card" (click)="onCardClick()">
+  <!-- Poster Section -->
+  <div class="poster-wrapper">
+    <img [src]="posterUrl" [alt]="film.titre" class="poster" loading="lazy" (error)="onImageError($event)" />
+    <div class="poster-overlay">
+      <span class="material-icons play-icon">play_circle</span>
+    </div>
+    <!-- Genre Badge -->
+    <span class="genre-badge" *ngIf="film.genre">{{ film.genre.libelle }}</span>
+  </div>
+
+  <!-- Info Section -->
+  <div class="card-body">
+    <h3 class="film-title">{{ film.titre }}</h3>
+
+    <div class="film-meta">
+      <span class="meta-item">
+        <span class="material-icons meta-icon">calendar_today</span>
+        {{ film.annee }}
+      </span>
+      <span class="meta-item">
+        <span class="material-icons meta-icon">schedule</span>
+        {{ formattedDuration }}
+      </span>
+    </div>
+
+    <!-- Director -->
+    <div class="director" *ngIf="film.realisateur">
+      <span class="material-icons director-icon">videocam</span>
+      <span>{{ film.realisateur.prenom }} {{ film.realisateur.nom }}</span>
+    </div>
+
+    <!-- Nationality -->
+    <div class="nationality" *ngIf="film.nationalite">
+      <span class="material-icons nat-icon">public</span>
+      <span>{{ film.nationalite.libelle }}</span>
+    </div>
+
+    <!-- Actors count -->
+    <div class="actors-count" *ngIf="film.acteurs && film.acteurs.length > 0">
+      <span class="material-icons actors-icon">people</span>
+      <span>{{ film.acteurs.length }} actor{{ film.acteurs.length > 1 ? 's' : '' }}</span>
+    </div>
+  </div>
+</div>

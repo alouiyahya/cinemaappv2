@@ -1,0 +1,74 @@
+<div class="film-list-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <h1 class="page-title">
+      <span class="material-icons">movie</span>
+      Movie Catalog
+    </h1>
+    <p class="page-subtitle">Discover our complete collection of films</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <span class="material-icons search-icon">search</span>
+    <input
+      type="text"
+      placeholder="Search by title, genre, or director..."
+      [(ngModel)]="searchQuery"
+      class="search-input"
+    />
+    <span class="material-icons clear-icon" *ngIf="searchQuery" (click)="searchQuery = ''">close</span>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading movies...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-banner" *ngIf="errorMessage && !isLoading">
+    <span class="material-icons">error_outline</span>
+    <span>{{ errorMessage }}</span>
+    <button class="retry-btn" (click)="loadFilms()">Retry</button>
+  </div>
+
+  <!-- Empty State: *ngIf for conditional display -->
+  <div class="empty-state" *ngIf="!isLoading && filteredFilms.length === 0">
+    <span class="material-icons empty-icon">movie_filter</span>
+    <h3>No movies available</h3>
+    <p *ngIf="searchQuery">No results found for "{{ searchQuery }}"</p>
+    <p *ngIf="!searchQuery">The movie catalog is currently empty.</p>
+  </div>
+
+  <!-- Film Grid: *ngFor to iterate over items -->
+  <!-- Note: *ngIf and *ngFor cannot reside on the same DOM element -->
+  <div class="film-grid" *ngIf="!isLoading && filteredFilms.length > 0">
+    <app-film-item
+      *ngFor="let movie of paginatedFilms"
+      [film]="movie"
+      (selectMovie)="onMovieSelected($event)"
+    ></app-film-item>
+  </div>
+
+  <!-- Pagination Controls -->
+  <div class="pagination" *ngIf="!isLoading && totalPages > 1">
+    <button class="page-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+      <span class="material-icons">chevron_left</span> Previous
+    </button>
+    <button
+      *ngFor="let page of pageNumbers"
+      class="page-btn page-number"
+      [class.active]="page === currentPage"
+      (click)="goToPage(page)"
+    >{{ page }}</button>
+    <button class="page-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+      Next <span class="material-icons">chevron_right</span>
+    </button>
+  </div>
+
+  <!-- Results Count -->
+  <div class="results-info" *ngIf="!isLoading && filteredFilms.length > 0">
+    <p>Showing {{ paginatedFilms.length }} of {{ films.length }} movies (Page {{ currentPage }} of {{ totalPages }})</p>
+  </div>
+</div>

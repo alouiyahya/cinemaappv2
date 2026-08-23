@@ -9,5 +9,8 @@ import com.aflami.model.Customers;
 
 @Repository
 public interface CustomersRepository extends JpaRepository<Customers, Long> {
+
     Optional<Customers> findByEmail(String email);
+
+    boolean existsByEmail(String email);
 }

@@ -82,18 +82,24 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .authenticationEntryPoint(entryPoint())
             .and()
             .authorizeRequests()
-                // ressources statiques et webjars (css/js/bootstrap/adminLTE)
+                // ressources statiques et webjars (css/js/bootstrap/adminLTE) + medias uploades
                 .antMatchers("/webjars/**", "/static/**", "/css/**", "/js/**", "/images/**", "/uploads/**").permitAll()
-                // page de login accessible sans etre connecte
-                .antMatchers("/login").permitAll()
-                // API publique : inscription client et notation, ouvertes sans authentification
+                // pages publiques Thymeleaf : connexion admin, inscription (si ajoutee plus tard)
+                .antMatchers("/login", "/register").permitAll()
+                // authentification client (login/register/me) : publique, pas de session cote Angular
+                .antMatchers("/api/auth/**").permitAll()
+                // inscription et mise a jour de profil client : publiques (pas d'auth client dans ce projet)
                 .antMatchers(HttpMethod.POST, "/api/customers").permitAll()
+                .antMatchers(HttpMethod.PUT, "/api/customers/**").permitAll()
+                // notation de films (ancien et nouveau chemin) : publique
                 .antMatchers(HttpMethod.POST, "/api/films/*/ratings").permitAll()
+                .antMatchers("/api/filmRatings/**").permitAll()
                 // API publique : toute la lecture (catalogue, details, seances...) pour Angular
                 .antMatchers(HttpMethod.GET, "/api/**").permitAll()
                 // API restante (creation/modification/suppression) : reservee a l'admin
                 .antMatchers("/api/**").hasRole("ADMIN")
-                // tout ce qui est /admin/** demande d'etre connecte en tant qu'admin
+                // tout ce qui est /admin/** demande d'etre connecte EN TANT QU'ADMIN
+                // (authenticated() seul laisserait un client ROLE_CUSTOMER entrer dans le back-office)
                 .antMatchers("/admin/**").hasRole("ADMIN")
                 // le reste (actuator, etc.) reste accessible pour le dev
                 .anyRequest().permitAll()
