@@ -7,11 +7,22 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <h1 th:text="${film.id} != null ? 'Modifier le film' : 'Ajouter un film'"></h1>
+    <div class="page-header">
+        <div class="heading">
+            <div class="heading-icon"><i class="fa fa-film"></i></div>
+            <div>
+                <h1 th:text="${film.id} != null ? 'Modifier le film' : 'Ajouter un film'"></h1>
+                <p class="subtitle">Titre, synopsis, casting et classification</p>
+            </div>
+        </div>
+    </div>
 
-    <form th:action="@{/admin/films/save}" th:object="${film}" method="post" class="bg-white p-4 rounded shadow-sm">
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form th:action="@{/admin/films/save}" th:object="${film}" method="post" class="form-card">
         <input type="hidden" name="id" th:value="*{id}"/>
 
+        <div class="section-label">Informations generales</div>
         <div class="form-group mb-3">
             <label>Titre</label>
             <input type="text" name="titre" th:value="*{titre}" class="form-control" required maxlength="50"/>
@@ -33,6 +44,7 @@
             </div>
         </div>
 
+        <div class="section-label">Classification</div>
         <div class="row">
             <div class="form-group col-md-4 mb-3">
                 <label>Genre</label>
@@ -66,6 +78,7 @@
             </div>
         </div>
 
+        <div class="section-label">Casting</div>
         <div class="form-group mb-3">
             <label>Acteurs</label>
             <select name="acteurIds" class="form-control" multiple size="6">
@@ -77,19 +90,21 @@
             <small class="form-text text-muted">Maintenez Ctrl (ou Cmd) enfonce pour selectionner plusieurs acteurs.</small>
         </div>
 
-        <div class="mb-3" th:if="${film.id} != null">
-            <label class="d-block">Medias</label>
+        <div th:if="${film.id} != null">
+            <div class="section-label">Medias</div>
             <span th:if="${#lists.isEmpty(film.medias)}" class="text-muted">Aucun media pour ce film.</span>
-            <span th:each="m : ${film.medias}" class="badge badge-secondary mr-1" th:text="${m.typeMedia} + ': ' + ${m.media}"></span>
+            <span th:each="m : ${film.medias}" class="badge badge-secondary mr-1 mb-1" th:text="${m.typeMedia} + ': ' + ${m.media}"></span>
             <div>
-                <a th:href="@{/admin/medias/new(filmId=${film.id})}" class="btn btn-sm btn-outline-primary mt-2">
+                <a th:href="@{/admin/medias/new(filmId=${film.id})}" class="btn btn-sm btn-outline-secondary mt-2">
                     <i class="fa fa-plus"></i> Ajouter un media
                 </a>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
-        <a th:href="@{/admin/films}" class="btn btn-secondary mt-2">Annuler</a>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> Enregistrer</button>
+            <a th:href="@{/admin/films}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
     </form>
 </div>
 </body>

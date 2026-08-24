@@ -7,58 +7,81 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Seances</h1>
-        <a th:href="@{/admin/seances/new}" class="btn btn-primary">+ Ajouter une seance</a>
+    <div class="page-header">
+        <div class="heading">
+            <div class="heading-icon"><i class="fa fa-calendar"></i></div>
+            <div>
+                <h1>Programmation</h1>
+                <p class="subtitle" th:text="${seances.totalElements} + ' seance(s)'">0 seance(s)</p>
+            </div>
+        </div>
+        <a th:href="@{/admin/seances/new}" class="btn btn-primary"><i class="fa fa-plus"></i> Ajouter une seance</a>
     </div>
 
     <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
-    <div th:if="${seances.empty}" class="alert alert-info">Aucune seance programmee.</div>
+    <div class="toolbar">
+        <form th:action="@{/admin/seances}" method="get" class="search-box">
+            <i class="fa fa-search"></i>
+            <input type="text" name="q" th:value="${q}" class="form-control" placeholder="Rechercher par titre de film..."/>
+        </form>
+        <div class="filter-group" th:unless="${q}">
+            <a th:href="@{/admin/seances}" class="btn btn-outline-secondary" th:classappend="${filter == null} ? 'active'">Toutes</a>
+            <a th:href="@{/admin/seances(filter='upcoming')}" class="btn btn-outline-secondary" th:classappend="${filter == 'upcoming'} ? 'active'">A venir</a>
+            <a th:href="@{/admin/seances(filter='past')}" class="btn btn-outline-secondary" th:classappend="${filter == 'past'} ? 'active'">Passees</a>
+        </div>
+        <a th:if="${q}" th:href="@{/admin/seances}" class="btn btn-link">Effacer</a>
+    </div>
 
-    <table th:unless="${seances.empty}" class="table table-striped table-bordered bg-white">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Film</th>
-            <th>Salle</th>
-            <th>Date</th>
-            <th>Debut</th>
-            <th>Fin</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="seance : ${seances}">
-            <td th:text="${seance.id}"></td>
-            <td th:text="${seance.film != null ? seance.film.titre : '-'}"></td>
-            <td th:text="${seance.salle != null ? 'Salle ' + seance.salle.numero : '-'}"></td>
-            <td th:text="${#dates.format(seance.dateProjection, 'dd/MM/yyyy')}"></td>
-            <td th:text="${#dates.format(seance.heureDebut, 'HH:mm')}"></td>
-            <td th:text="${#dates.format(seance.heureFin, 'HH:mm')}"></td>
-            <td>
-                <a th:href="@{/admin/seances/edit/{id}(id=${seance.id})}" class="btn btn-sm btn-warning">Modifier</a>
-                <form th:action="@{/admin/seances/delete/{id}(id=${seance.id})}" method="post" class="d-inline"
+    <div th:if="${seances.empty}" class="admin-empty-state">
+        <i class="fa fa-calendar"></i>
+        <span th:if="${q}">Aucune seance ne correspond a "<span th:text="${q}"></span>".</span>
+        <span th:if="${filter == 'upcoming' and q == null}">Aucune seance a venir.</span>
+        <span th:if="${filter == 'past' and q == null}">Aucune seance passee.</span>
+        <span th:if="${filter == null and q == null}">Aucune seance programmee.</span>
+        <div class="empty-action"><a th:href="@{/admin/seances/new}" class="btn btn-primary btn-sm">Ajouter une seance</a></div>
+    </div>
+
+    <div class="schedule-day" th:unless="${seances.empty}">
+        <div class="day-head">
+            <i class="fa fa-clock-o"></i> Creneaux programmes
+            <span class="day-count" th:text="${seances.numberOfElements} + ' sur cette page'"></span>
+        </div>
+        <div class="schedule-slot" th:each="seance : ${seances}">
+            <div class="time-block">
+                <span th:text="${#dates.format(seance.heureDebut, 'HH:mm')}"></span>
+                <small th:text="${#dates.format(seance.dateProjection, 'dd/MM/yyyy')}"></small>
+            </div>
+            <div class="slot-info">
+                <p class="slot-film" th:text="${seance.film != null ? seance.film.titre : 'Film supprime'}"></p>
+                <p class="slot-room mb-0">
+                    <i class="fa fa-building"></i>
+                    <span th:text="${seance.salle != null ? 'Salle ' + seance.salle.numero : '-'}"></span>
+                    &middot; fin a <span th:text="${#dates.format(seance.heureFin, 'HH:mm')}"></span>
+                </p>
+            </div>
+            <div class="row-actions">
+                <a th:href="@{/admin/seances/edit/{id}(id=${seance.id})}" class="btn btn-outline-secondary btn-icon"><i class="fa fa-pencil"></i></a>
+                <form th:action="@{/admin/seances/delete/{id}(id=${seance.id})}" method="post"
                       onsubmit="return confirm('Supprimer cette seance ?');">
-                    <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    <button type="submit" class="btn btn-outline-secondary btn-icon"><i class="fa fa-trash"></i></button>
                 </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+            </div>
+        </div>
+    </div>
 
     <nav th:if="${seances.totalPages > 1}" aria-label="Pagination seances">
         <ul class="pagination">
             <li class="page-item" th:classappend="${seances.first} ? 'disabled'">
-                <a class="page-link" th:href="@{/admin/seances(page=${seances.number})}">Precedent</a>
+                <a class="page-link" th:href="@{/admin/seances(page=${seances.number}, q=${q}, filter=${filter})}">Precedent</a>
             </li>
             <li class="page-item" th:each="i : ${#numbers.sequence(1, seances.totalPages)}"
                 th:classappend="${i == seances.number + 1} ? 'active'">
-                <a class="page-link" th:href="@{/admin/seances(page=${i})}" th:text="${i}"></a>
+                <a class="page-link" th:href="@{/admin/seances(page=${i}, q=${q}, filter=${filter})}" th:text="${i}"></a>
             </li>
             <li class="page-item" th:classappend="${seances.last} ? 'disabled'">
-                <a class="page-link" th:href="@{/admin/seances(page=${seances.number + 2})}">Suivant</a>
+                <a class="page-link" th:href="@{/admin/seances(page=${seances.number + 2}, q=${q}, filter=${filter})}">Suivant</a>
             </li>
         </ul>
     </nav>

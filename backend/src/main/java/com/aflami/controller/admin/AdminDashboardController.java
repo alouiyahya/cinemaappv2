@@ -44,6 +44,8 @@ public class AdminDashboardController {
         model.addAttribute("nbSeances", seanceService.getListAll().size());
         model.addAttribute("nbPersonnes", personneService.getListAll().size());
         model.addAttribute("nbNationalites", nationaliteService.getListAll().size());
+        model.addAttribute("recentFilms", filmService.getRecent());
+        model.addAttribute("upcomingSeances", seanceService.getUpcoming(1).getContent());
         return "admin/dashboard";
     }
 }

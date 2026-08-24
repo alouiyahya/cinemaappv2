@@ -15,6 +15,7 @@ import com.aflami.service.PersonneService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -44,10 +45,13 @@ public class FilmAdminController {
     @Autowired
     private PersonneService personneService;
 
-    // Liste des films (paginee) -> templates/admin/films/list.html
+    // Liste des films (paginee, recherche optionnelle par titre) -> templates/admin/films/list.html
     @GetMapping
-    public String list(@RequestParam(defaultValue = "1") Integer page, Model model) {
-        model.addAttribute("films", filmService.getList(page));
+    public String list(@RequestParam(defaultValue = "1") Integer page,
+                        @RequestParam(required = false) String q,
+                        Model model) {
+        model.addAttribute("films", StringUtils.hasText(q) ? filmService.search(q, page) : filmService.getList(page));
+        model.addAttribute("q", q);
         return "admin/films/list";
     }
 
@@ -78,6 +82,7 @@ public class FilmAdminController {
                         @RequestParam(required = false) Long nationaliteId,
                         @RequestParam(required = false) Long realisateurId,
                         @RequestParam(required = false) List<Long> acteurIds,
+                        Model model,
                         RedirectAttributes redirectAttributes) {
 
         // Film existant charge tel quel (medias/seances/addedDate conserves), ou nouveau film vierge
@@ -91,6 +96,20 @@ public class FilmAdminController {
         film.setNationalite(nationaliteId != null ? nationaliteService.get(nationaliteId) : null);
         film.setRealisateur(realisateurId != null ? personneService.get(realisateurId) : null);
         film.setActeurs(acteurIds != null ? personneService.getByIds(acteurIds) : new ArrayList<>());
+
+        List<String> errors = new ArrayList<>();
+        if (!StringUtils.hasText(titre)) {
+            errors.add("Le titre est obligatoire.");
+        }
+        if (duree <= 0) {
+            errors.add("La duree doit etre superieure a 0.");
+        }
+        if (!errors.isEmpty()) {
+            model.addAttribute("film", film);
+            model.addAttribute("error", String.join(" ", errors));
+            addReferenceData(model);
+            return "admin/films/form";
+        }
 
         filmService.save(film);
         redirectAttributes.addFlashAttribute("success", id != null ? "Film modifie avec succes." : "Film ajoute avec succes.");

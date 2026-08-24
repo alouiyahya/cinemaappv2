@@ -68,6 +68,7 @@ public class MediaAdminController {
                         @RequestParam TypeMedia typeMedia,
                         @RequestParam(required = false) String mediaUrl,
                         @RequestParam(required = false) MultipartFile file,
+                        Model model,
                         RedirectAttributes redirectAttributes) throws IOException {
 
         Media media = (id != null) ? mediaService.get(id) : new Media();
@@ -82,8 +83,10 @@ public class MediaAdminController {
         }
 
         if (!StringUtils.hasText(media.getMedia())) {
-            redirectAttributes.addFlashAttribute("error", "Fournissez un fichier a uploader ou une URL de media.");
-            return "redirect:/admin/medias/new";
+            model.addAttribute("media", media);
+            model.addAttribute("error", "Fournissez un fichier a uploader ou une URL de media.");
+            addReferenceData(model);
+            return "admin/medias/form";
         }
 
         mediaService.save(media);

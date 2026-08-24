@@ -3,36 +3,66 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
 <head>
     <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title layout:title-pattern="$CONTENT_TITLE - Aflami Admin">Aflami Admin</title>
 
-    <!-- Bootstrap + AdminLTE (via webjars) -->
     <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="/webjars/AdminLTE/dist/css/adminlte.min.css"/>
     <link rel="stylesheet" href="/webjars/font-awesome/css/font-awesome.min.css"/>
+    <!-- Theme cinema (habille Bootstrap, charge en dernier pour surcharger) -->
+    <link rel="stylesheet" href="/css/admin-theme.css"/>
 </head>
-<body class="hold-transition sidebar-mini layout-fixed">
-<div class="wrapper">
+<body class="admin-body">
+<div class="admin-shell">
 
-    <!-- Navbar -->
-    <nav th:replace="~{fragments/navbar :: navbar}"></nav>
-
-    <!-- Sidebar -->
     <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-    <!-- Contenu de la page (chaque vue remplace ce bloc) -->
-    <div class="content-wrapper">
-        <div class="content p-3" layout:fragment="content">
-            <!-- contenu specifique a chaque page ici -->
-        </div>
+    <div class="admin-main">
+        <header th:replace="~{fragments/navbar :: topbar}"></header>
+
+        <main class="admin-content">
+            <!-- Fil d'Ariane genere automatiquement depuis l'URL, sans rien demander aux pages -->
+            <nav class="admin-crumb" th:with="uri=${#httpServletRequest.requestURI}" aria-label="Fil d'Ariane">
+                <a th:href="@{/admin}">Tableau de bord</a>
+                <span class="crumb-sep" th:unless="${uri == '/admin'}">/</span>
+                <span class="crumb-current" th:if="${uri.startsWith('/admin/films')}">Films</span>
+                <span class="crumb-current" th:if="${uri.startsWith('/admin/genres')}">Genres</span>
+                <span class="crumb-current" th:if="${uri.startsWith('/admin/nationalites')}">Nationalites</span>
+                <span class="crumb-current" th:if="${uri.startsWith('/admin/salles')}">Salles</span>
+                <span class="crumb-current" th:if="${uri.startsWith('/admin/seances')}">Seances</span>
+                <span class="crumb-current" th:if="${uri.startsWith('/admin/personnes')}">Acteurs / Realisateurs</span>
+                <span class="crumb-current" th:if="${uri.startsWith('/admin/medias')}">Medias</span>
+            </nav>
+
+            <!-- Contenu de la page (chaque vue remplace ce bloc) -->
+            <div layout:fragment="content">
+                <!-- contenu specifique a chaque page ici -->
+            </div>
+        </main>
     </div>
-
-    <footer class="main-footer text-center">
-        &copy; 2026 Aflami - Gestion Cinema
-    </footer>
 </div>
 
-<script src="/webjars/jquery/jquery.min.js"></script>
-<script src="/webjars/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="/webjars/AdminLTE/dist/js/adminlte.min.js"></script>
+<script th:inline="javascript">
+    (function () {
+        var body = document.body;
+        var sidebar = document.querySelector('.admin-sidebar');
+        var backdrop = document.getElementById('sidebarBackdrop');
+        var toggles = document.querySelectorAll('[data-sidebar-toggle]');
+
+        function closeSidebar() {
+            body.classList.remove('sidebar-open');
+            sidebar.classList.remove('is-open');
+        }
+
+        toggles.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var isOpen = sidebar.classList.toggle('is-open');
+                body.classList.toggle('sidebar-open', isOpen);
+            });
+        });
+
+        backdrop.addEventListener('click', closeSidebar);
+    })();
+</script>
 </body>
 </html>

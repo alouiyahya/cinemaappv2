@@ -8,8 +8,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Controller
 @RequestMapping("/admin/personnes")
@@ -22,8 +26,11 @@ public class PersonneAdminController {
     private NationaliteService nationaliteService;
 
     @GetMapping
-    public String list(@RequestParam(defaultValue = "1") Integer page, Model model) {
-        model.addAttribute("personnes", personneService.getList(page));
+    public String list(@RequestParam(defaultValue = "1") Integer page,
+                        @RequestParam(required = false) String q,
+                        Model model) {
+        model.addAttribute("personnes", StringUtils.hasText(q) ? personneService.search(q, page) : personneService.getList(page));
+        model.addAttribute("q", q);
         return "admin/personnes/list";
     }
 
@@ -44,9 +51,25 @@ public class PersonneAdminController {
     @PostMapping("/save")
     public String save(@ModelAttribute Personne personne,
                         @RequestParam(required = false) Long nationaliteId,
+                        Model model,
                         RedirectAttributes redirectAttributes) {
-        boolean isNew = personne.getId() == null;
         personne.setNationalite(nationaliteId != null ? nationaliteService.get(nationaliteId) : null);
+
+        List<String> errors = new ArrayList<>();
+        if (!StringUtils.hasText(personne.getNom())) {
+            errors.add("Le nom est obligatoire.");
+        }
+        if (!StringUtils.hasText(personne.getPrenom())) {
+            errors.add("Le prenom est obligatoire.");
+        }
+        if (!errors.isEmpty()) {
+            model.addAttribute("personne", personne);
+            model.addAttribute("error", String.join(" ", errors));
+            addReferenceData(model);
+            return "admin/personnes/form";
+        }
+
+        boolean isNew = personne.getId() == null;
         personneService.save(personne);
         redirectAttributes.addFlashAttribute("success", isNew ? "Personne ajoutee." : "Personne modifiee.");
         return "redirect:/admin/personnes";

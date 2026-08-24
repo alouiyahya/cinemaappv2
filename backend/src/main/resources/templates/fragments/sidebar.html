@@ -1,63 +1,69 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<aside th:fragment="sidebar" class="main-sidebar sidebar-dark-primary elevation-4">
-    <a th:href="@{/admin}" class="brand-link">
-        <span class="brand-text font-weight-light">Aflami Admin</span>
+<aside th:fragment="sidebar" class="admin-sidebar" id="adminSidebar">
+    <a th:href="@{/admin}" class="sidebar-logo">
+        <span class="logo-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8z" fill="#fff"/>
+                <path d="M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3H4V5z" fill="#fff" opacity=".6"/>
+                <path d="M6.5 4 8 8M11 4l1.5 4M16 4l1.5 4" stroke="#c22d46" stroke-width="1.4"/>
+            </svg>
+        </span>
+        <span class="logo-text">Aflami<small>Espace Admin</small></span>
     </a>
-    <div class="sidebar">
-        <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
-                <li class="nav-item">
-                    <a th:href="@{/admin}" class="nav-link">
-                        <i class="nav-icon fa fa-dashboard"></i>
-                        <p>Tableau de bord</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a th:href="@{/admin/films}" class="nav-link">
-                        <i class="nav-icon fa fa-film"></i>
-                        <p>Films</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a th:href="@{/admin/salles}" class="nav-link">
-                        <i class="nav-icon fa fa-building"></i>
-                        <p>Salles</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a th:href="@{/admin/seances}" class="nav-link">
-                        <i class="nav-icon fa fa-calendar"></i>
-                        <p>Seances</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a th:href="@{/admin/genres}" class="nav-link">
-                        <i class="nav-icon fa fa-tags"></i>
-                        <p>Genres</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a th:href="@{/admin/personnes}" class="nav-link">
-                        <i class="nav-icon fa fa-users"></i>
-                        <p>Acteurs / Realisateurs</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a th:href="@{/admin/nationalites}" class="nav-link">
-                        <i class="nav-icon fa fa-flag"></i>
-                        <p>Nationalites</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a th:href="@{/admin/medias}" class="nav-link">
-                        <i class="nav-icon fa fa-photo"></i>
-                        <p>Medias</p>
-                    </a>
-                </li>
-            </ul>
-        </nav>
+
+    <nav class="sidebar-nav" th:with="uri=${#httpServletRequest.requestURI}">
+        <a th:href="@{/admin}" class="sidebar-nav-link" th:classappend="${uri == '/admin'} ? 'active'">
+            <i class="nav-icon fa fa-dashboard"></i>
+            <span>Tableau de bord</span>
+        </a>
+
+        <div class="nav-sidebar-section">Catalogue</div>
+        <a th:href="@{/admin/films}" class="sidebar-nav-link" th:classappend="${uri.startsWith('/admin/films')} ? 'active'">
+            <i class="nav-icon fa fa-film"></i>
+            <span>Films</span>
+        </a>
+        <a th:href="@{/admin/genres}" class="sidebar-nav-link" th:classappend="${uri.startsWith('/admin/genres')} ? 'active'">
+            <i class="nav-icon fa fa-tags"></i>
+            <span>Genres</span>
+        </a>
+        <a th:href="@{/admin/nationalites}" class="sidebar-nav-link" th:classappend="${uri.startsWith('/admin/nationalites')} ? 'active'">
+            <i class="nav-icon fa fa-flag"></i>
+            <span>Nationalites</span>
+        </a>
+
+        <div class="nav-sidebar-section">Programmation</div>
+        <a th:href="@{/admin/salles}" class="sidebar-nav-link" th:classappend="${uri.startsWith('/admin/salles')} ? 'active'">
+            <i class="nav-icon fa fa-building"></i>
+            <span>Salles</span>
+        </a>
+        <a th:href="@{/admin/seances}" class="sidebar-nav-link" th:classappend="${uri.startsWith('/admin/seances')} ? 'active'">
+            <i class="nav-icon fa fa-calendar"></i>
+            <span>Seances</span>
+        </a>
+
+        <div class="nav-sidebar-section">Equipe &amp; medias</div>
+        <a th:href="@{/admin/personnes}" class="sidebar-nav-link" th:classappend="${uri.startsWith('/admin/personnes')} ? 'active'">
+            <i class="nav-icon fa fa-users"></i>
+            <span>Acteurs / Realisateurs</span>
+        </a>
+        <a th:href="@{/admin/medias}" class="sidebar-nav-link" th:classappend="${uri.startsWith('/admin/medias')} ? 'active'">
+            <i class="nav-icon fa fa-photo"></i>
+            <span>Medias</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <svg class="seat-deco" width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="6" width="36" height="20" rx="3" fill="#c22d46"/>
+            <rect x="10" y="24" width="6" height="18" rx="2" fill="#c22d46"/>
+            <rect x="48" y="24" width="6" height="18" rx="2" fill="#c22d46"/>
+            <rect x="18" y="26" width="28" height="6" rx="2" fill="#c22d46"/>
+            <rect x="16" y="32" width="4" height="12" rx="1" fill="#8b93a7"/>
+            <rect x="44" y="32" width="4" height="12" rx="1" fill="#8b93a7"/>
+        </svg>
+        <p>&copy; 2026 <a th:href="@{/admin}">Aflami</a> - Gestion Cinema</p>
     </div>
 </aside>
 </body>

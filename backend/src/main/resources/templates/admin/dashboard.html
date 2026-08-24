@@ -7,69 +7,191 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <h1 class="mb-4">Tableau de bord</h1>
+    <div class="dash-hero">
+        <div>
+            <h1 class="mb-1">Tableau de bord</h1>
+            <p class="subtitle mb-0">Vue d'ensemble de votre catalogue</p>
+        </div>
+        <div class="hero-illustration">
+            <div class="screen"></div>
+            <div class="row-seats">
+                <span th:each="i : ${#numbers.sequence(1, 8)}"></span>
+            </div>
+        </div>
+    </div>
 
     <div class="row">
-        <div class="col-md-4 col-lg-2 mb-3">
-            <a th:href="@{/admin/films}" class="card text-decoration-none text-dark shadow-sm">
-                <div class="card-body text-center">
-                    <i class="fa fa-film fa-2x mb-2 text-primary"></i>
-                    <h3 th:text="${nbFilms}">0</h3>
-                    <p class="mb-0">Films</p>
+        <div class="col-6 col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/films}" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="fa fa-film"></i></div>
+                    <div>
+                        <div class="stat-value" th:text="${nbFilms}">0</div>
+                        <div class="stat-label">Films</div>
+                    </div>
                 </div>
+                <div class="stat-link">Voir les films &rarr;</div>
             </a>
         </div>
-        <div class="col-md-4 col-lg-2 mb-3">
-            <a th:href="@{/admin/genres}" class="card text-decoration-none text-dark shadow-sm">
-                <div class="card-body text-center">
-                    <i class="fa fa-tags fa-2x mb-2 text-primary"></i>
-                    <h3 th:text="${nbGenres}">0</h3>
-                    <p class="mb-0">Genres</p>
+        <div class="col-6 col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/genres}" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="fa fa-tags"></i></div>
+                    <div>
+                        <div class="stat-value" th:text="${nbGenres}">0</div>
+                        <div class="stat-label">Genres</div>
+                    </div>
                 </div>
+                <div class="stat-link">Voir les genres &rarr;</div>
             </a>
         </div>
-        <div class="col-md-4 col-lg-2 mb-3">
-            <a th:href="@{/admin/salles}" class="card text-decoration-none text-dark shadow-sm">
-                <div class="card-body text-center">
-                    <i class="fa fa-building fa-2x mb-2 text-primary"></i>
-                    <h3 th:text="${nbSalles}">0</h3>
-                    <p class="mb-0">Salles</p>
+        <div class="col-6 col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/salles}" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="fa fa-building"></i></div>
+                    <div>
+                        <div class="stat-value" th:text="${nbSalles}">0</div>
+                        <div class="stat-label">Salles</div>
+                    </div>
                 </div>
+                <div class="stat-link">Voir les salles &rarr;</div>
             </a>
         </div>
-        <div class="col-md-4 col-lg-2 mb-3">
-            <a th:href="@{/admin/seances}" class="card text-decoration-none text-dark shadow-sm">
-                <div class="card-body text-center">
-                    <i class="fa fa-calendar fa-2x mb-2 text-primary"></i>
-                    <h3 th:text="${nbSeances}">0</h3>
-                    <p class="mb-0">Seances</p>
+        <div class="col-6 col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/seances}" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="fa fa-calendar"></i></div>
+                    <div>
+                        <div class="stat-value" th:text="${nbSeances}">0</div>
+                        <div class="stat-label">Seances</div>
+                    </div>
                 </div>
+                <div class="stat-link">Voir les seances &rarr;</div>
             </a>
         </div>
-        <div class="col-md-4 col-lg-2 mb-3">
-            <a th:href="@{/admin/personnes}" class="card text-decoration-none text-dark shadow-sm">
-                <div class="card-body text-center">
-                    <i class="fa fa-users fa-2x mb-2 text-primary"></i>
-                    <h3 th:text="${nbPersonnes}">0</h3>
-                    <p class="mb-0">Acteurs / Realisateurs</p>
+        <div class="col-6 col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/personnes}" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="fa fa-users"></i></div>
+                    <div>
+                        <div class="stat-value" th:text="${nbPersonnes}">0</div>
+                        <div class="stat-label">Acteurs / Real.</div>
+                    </div>
                 </div>
+                <div class="stat-link">Voir l'equipe &rarr;</div>
             </a>
         </div>
-        <div class="col-md-4 col-lg-2 mb-3">
-            <a th:href="@{/admin/nationalites}" class="card text-decoration-none text-dark shadow-sm">
-                <div class="card-body text-center">
-                    <i class="fa fa-flag fa-2x mb-2 text-primary"></i>
-                    <h3 th:text="${nbNationalites}">0</h3>
-                    <p class="mb-0">Nationalites</p>
+        <div class="col-6 col-md-4 col-lg-2 mb-3">
+            <a th:href="@{/admin/nationalites}" class="stat-card">
+                <div class="stat-top">
+                    <div class="stat-icon"><i class="fa fa-flag"></i></div>
+                    <div>
+                        <div class="stat-value" th:text="${nbNationalites}">0</div>
+                        <div class="stat-label">Nationalites</div>
+                    </div>
                 </div>
+                <div class="stat-link">Voir les nationalites &rarr;</div>
             </a>
         </div>
     </div>
 
-    <div class="mt-3">
-        <a th:href="@{/admin/medias}" class="btn btn-outline-secondary">
-            <i class="fa fa-photo"></i> Gerer les medias (affiches, videos...)
-        </a>
+    <div class="dashboard-section-title mt-4">Acces rapide</div>
+    <div class="row">
+        <div class="col-md-6 col-lg-4 mb-3">
+            <a th:href="@{/admin/films/new}" class="quick-link-card">
+                <div class="ql-icon"><i class="fa fa-plus"></i></div>
+                <div class="ql-body">
+                    <div class="ql-title">Ajouter un film</div>
+                    <div class="ql-sub">Nouveau titre au catalogue</div>
+                </div>
+                <div class="ql-arrow"><i class="fa fa-arrow-right"></i></div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3">
+            <a th:href="@{/admin/seances/new}" class="quick-link-card">
+                <div class="ql-icon"><i class="fa fa-calendar-plus-o"></i></div>
+                <div class="ql-body">
+                    <div class="ql-title">Programmer une seance</div>
+                    <div class="ql-sub">Ajouter un creneau de projection</div>
+                </div>
+                <div class="ql-arrow"><i class="fa fa-arrow-right"></i></div>
+            </a>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-3">
+            <a th:href="@{/admin/medias}" class="quick-link-card">
+                <div class="ql-icon"><i class="fa fa-photo"></i></div>
+                <div class="ql-body">
+                    <div class="ql-title">Gerer les medias</div>
+                    <div class="ql-sub">Affiches, bandes-annonces, documents</div>
+                </div>
+                <div class="ql-arrow"><i class="fa fa-arrow-right"></i></div>
+            </a>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-lg-6 mb-3">
+            <div class="dash-panel">
+                <div class="dash-panel-head">
+                    <h2><i class="fa fa-calendar text-muted"></i> Prochaines seances</h2>
+                    <a th:href="@{/admin/seances(filter='upcoming')}">Voir toutes les seances &rarr;</a>
+                </div>
+                <div th:if="${upcomingSeances.empty}" class="dash-row">
+                    <span class="text-muted">Aucune seance a venir.</span>
+                </div>
+                <div class="dash-row" th:each="seance, iter : ${upcomingSeances}" th:if="${iter.index < 4}">
+                    <div class="dash-thumb"
+                         th:with="poster=${seance.film != null and !#lists.isEmpty(seance.film.medias) ? seance.film.medias.?[typeMedia != null and typeMedia.name() == 'IMAGE'] : null}">
+                        <img th:if="${poster != null and !poster.empty}" th:src="${poster[0].media}" alt="affiche"/>
+                        <i th:unless="${poster != null and !poster.empty}" class="fa fa-film"></i>
+                    </div>
+                    <div class="dash-main">
+                        <p class="dash-title" th:text="${seance.film != null ? seance.film.titre : 'Film supprime'}"></p>
+                        <p class="dash-sub mb-0" th:text="${seance.salle != null ? 'Salle ' + seance.salle.numero : '-'}"></p>
+                    </div>
+                    <div class="dash-meta">
+                        <span class="meta-line"><i class="fa fa-calendar-o"></i> <span th:text="${#dates.format(seance.dateProjection, 'dd MMM yyyy')}"></span></span>
+                        <span class="meta-line"><i class="fa fa-clock-o"></i> <span th:text="${#dates.format(seance.heureDebut, 'HH:mm')}"></span></span>
+                        <span class="status-pill upcoming">A venir</span>
+                    </div>
+                </div>
+                <div class="dash-panel-footer">
+                    <a th:href="@{/admin/seances}">Voir toutes les seances &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-3">
+            <div class="dash-panel">
+                <div class="dash-panel-head">
+                    <h2><i class="fa fa-film text-muted"></i> Derniers films ajoutes</h2>
+                    <a th:href="@{/admin/films}">Voir tous les films &rarr;</a>
+                </div>
+                <div th:if="${recentFilms.empty}" class="dash-row">
+                    <span class="text-muted">Aucun film pour le moment.</span>
+                </div>
+                <div class="dash-row" th:each="film : ${recentFilms}"
+                     th:with="poster=${!#lists.isEmpty(film.medias) ? film.medias.?[typeMedia != null and typeMedia.name() == 'IMAGE'] : null}">
+                    <div class="dash-thumb">
+                        <img th:if="${poster != null and !poster.empty}" th:src="${poster[0].media}" alt="affiche"/>
+                        <i th:unless="${poster != null and !poster.empty}" class="fa fa-film"></i>
+                    </div>
+                    <div class="dash-main">
+                        <p class="dash-title" th:text="${film.titre}"></p>
+                        <p class="dash-sub mb-0" th:text="${film.annee}"></p>
+                    </div>
+                    <div class="dash-meta">
+                        <span th:if="${film.genre != null}" class="badge badge-secondary" th:text="${film.genre.libelle}"></span>
+                        <span class="meta-line" th:if="${film.addedDate != null}">
+                            <i class="fa fa-clock-o"></i> <span th:text="${#dates.format(film.addedDate, 'dd/MM/yyyy')}"></span>
+                        </span>
+                    </div>
+                </div>
+                <div class="dash-panel-footer">
+                    <a th:href="@{/admin/films}">Voir tous les films &rarr;</a>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 </body>

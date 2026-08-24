@@ -7,56 +7,69 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Acteurs / Realisateurs</h1>
-        <a th:href="@{/admin/personnes/new}" class="btn btn-primary">+ Ajouter une personne</a>
+    <div class="page-header">
+        <div class="heading">
+            <div class="heading-icon"><i class="fa fa-users"></i></div>
+            <div>
+                <h1>Acteurs / Realisateurs</h1>
+                <p class="subtitle" th:text="${personnes.totalElements} + ' personne(s)'">0 personne(s)</p>
+            </div>
+        </div>
+        <a th:href="@{/admin/personnes/new}" class="btn btn-primary"><i class="fa fa-plus"></i> Ajouter une personne</a>
     </div>
 
     <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
     <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
 
-    <div th:if="${personnes.empty}" class="alert alert-info">Aucune personne pour le moment.</div>
+    <div class="toolbar">
+        <form th:action="@{/admin/personnes}" method="get" class="search-box">
+            <i class="fa fa-search"></i>
+            <input type="text" name="q" th:value="${q}" class="form-control" placeholder="Rechercher un nom ou prenom..."/>
+        </form>
+        <a th:if="${q}" th:href="@{/admin/personnes}" class="btn btn-link">Effacer</a>
+    </div>
 
-    <table th:unless="${personnes.empty}" class="table table-striped table-bordered bg-white">
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nom</th>
-            <th>Prenom</th>
-            <th>Type</th>
-            <th>Nationalite</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="personne : ${personnes}">
-            <td th:text="${personne.id}"></td>
-            <td th:text="${personne.nom}"></td>
-            <td th:text="${personne.prenom}"></td>
-            <td th:text="${personne.typePersonne}"></td>
-            <td th:text="${personne.nationalite != null ? personne.nationalite.libelle : '-'}"></td>
-            <td>
-                <a th:href="@{/admin/personnes/edit/{id}(id=${personne.id})}" class="btn btn-sm btn-warning">Modifier</a>
-                <form th:action="@{/admin/personnes/delete/{id}(id=${personne.id})}" method="post" class="d-inline"
+    <div th:if="${personnes.empty}" class="admin-empty-state">
+        <i class="fa fa-users"></i>
+        <span th:if="${q}">Aucune personne ne correspond a "<span th:text="${q}"></span>".</span>
+        <span th:unless="${q}">Aucune personne pour le moment.</span>
+        <div class="empty-action"><a th:href="@{/admin/personnes/new}" class="btn btn-primary btn-sm">Ajouter une personne</a></div>
+    </div>
+
+    <div class="compact-grid" th:unless="${personnes.empty}">
+        <div class="compact-item" th:each="personne : ${personnes}">
+            <div class="compact-icon">
+                <i class="fa" th:classappend="${personne.typePersonne.name() == 'REALISATEUR'} ? 'fa-video-camera' : 'fa-user'"></i>
+            </div>
+            <div class="compact-label">
+                <span th:text="${personne.prenom} + ' ' + ${personne.nom}"></span>
+                <span class="badge ml-1"
+                      th:classappend="${personne.typePersonne.name() == 'REALISATEUR'} ? 'badge-secondary' : 'badge-gold'"
+                      th:text="${personne.typePersonne}"></span>
+                <br/>
+                <small class="text-muted" th:text="${personne.nationalite != null ? personne.nationalite.libelle : ''}"></small>
+            </div>
+            <div class="compact-actions">
+                <a th:href="@{/admin/personnes/edit/{id}(id=${personne.id})}" class="btn btn-outline-secondary btn-icon"><i class="fa fa-pencil"></i></a>
+                <form th:action="@{/admin/personnes/delete/{id}(id=${personne.id})}" method="post"
                       onsubmit="return confirm('Supprimer cette personne ?');">
-                    <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    <button type="submit" class="btn btn-outline-secondary btn-icon"><i class="fa fa-trash"></i></button>
                 </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
+            </div>
+        </div>
+    </div>
 
-    <nav th:if="${personnes.totalPages > 1}" aria-label="Pagination personnes">
+    <nav th:if="${personnes.totalPages > 1}" aria-label="Pagination personnes" class="mt-3">
         <ul class="pagination">
             <li class="page-item" th:classappend="${personnes.first} ? 'disabled'">
-                <a class="page-link" th:href="@{/admin/personnes(page=${personnes.number})}">Precedent</a>
+                <a class="page-link" th:href="@{/admin/personnes(page=${personnes.number}, q=${q})}">Precedent</a>
             </li>
             <li class="page-item" th:each="i : ${#numbers.sequence(1, personnes.totalPages)}"
                 th:classappend="${i == personnes.number + 1} ? 'active'">
-                <a class="page-link" th:href="@{/admin/personnes(page=${i})}" th:text="${i}"></a>
+                <a class="page-link" th:href="@{/admin/personnes(page=${i}, q=${q})}" th:text="${i}"></a>
             </li>
             <li class="page-item" th:classappend="${personnes.last} ? 'disabled'">
-                <a class="page-link" th:href="@{/admin/personnes(page=${personnes.number + 2})}">Suivant</a>
+                <a class="page-link" th:href="@{/admin/personnes(page=${personnes.number + 2}, q=${q})}">Suivant</a>
             </li>
         </ul>
     </nav>

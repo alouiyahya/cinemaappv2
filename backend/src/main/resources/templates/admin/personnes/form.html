@@ -7,9 +7,18 @@
 </head>
 <body>
 <div layout:fragment="content">
-    <h1 th:text="${personne.id} != null ? 'Modifier la personne' : 'Ajouter une personne'"></h1>
+    <div class="page-header">
+        <div class="heading">
+            <div class="heading-icon"><i class="fa fa-user"></i></div>
+            <div>
+                <h1 th:text="${personne.id} != null ? 'Modifier la personne' : 'Ajouter une personne'"></h1>
+            </div>
+        </div>
+    </div>
 
-    <form th:action="@{/admin/personnes/save}" th:object="${personne}" method="post" class="bg-white p-4 rounded shadow-sm" style="max-width: 600px;">
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <form th:action="@{/admin/personnes/save}" th:object="${personne}" method="post" class="form-card" style="max-width: 560px;">
         <input type="hidden" th:field="*{id}"/>
 
         <div class="row">
@@ -31,6 +40,7 @@
             </select>
         </div>
 
+        <div class="section-label">Details</div>
         <div class="form-group mb-3">
             <label>Date de naissance</label>
             <input type="date" th:field="*{dateNaissance}" class="form-control"/>
@@ -52,8 +62,10 @@
             <input type="text" th:field="*{photo}" class="form-control" maxlength="100" placeholder="/uploads/photo.jpg"/>
         </div>
 
-        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
-        <a th:href="@{/admin/personnes}" class="btn btn-secondary mt-2">Annuler</a>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> Enregistrer</button>
+            <a th:href="@{/admin/personnes}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
     </form>
 </div>
 </body>

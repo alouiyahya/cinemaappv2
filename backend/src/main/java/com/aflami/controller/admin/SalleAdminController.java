@@ -10,6 +10,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Controller
 @RequestMapping("/admin/salles")
 public class SalleAdminController {
@@ -36,7 +39,19 @@ public class SalleAdminController {
     }
 
     @PostMapping("/save")
-    public String save(@ModelAttribute Salle salle, RedirectAttributes redirectAttributes) {
+    public String save(@ModelAttribute Salle salle, Model model, RedirectAttributes redirectAttributes) {
+        List<String> errors = new ArrayList<>();
+        if (salle.getNumero() <= 0) {
+            errors.add("Le numero de salle doit etre superieur a 0.");
+        }
+        if (salle.getCapacite() <= 0) {
+            errors.add("La capacite doit etre superieure a 0.");
+        }
+        if (!errors.isEmpty()) {
+            model.addAttribute("error", String.join(" ", errors));
+            return "admin/salles/form";
+        }
+
         boolean isNew = salle.getId() == null;
         salleService.save(salle);
         redirectAttributes.addFlashAttribute("success", isNew ? "Salle ajoutee." : "Salle modifiee.");

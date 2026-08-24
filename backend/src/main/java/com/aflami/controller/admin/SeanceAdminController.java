@@ -7,8 +7,10 @@ import com.aflami.service.SeanceService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -30,9 +32,26 @@ public class SeanceAdminController {
     @Autowired
     private SalleService salleService;
 
+    // filter absent -> comportement inchange (toutes les seances). "upcoming"/"past" sont
+    // des vues additionnelles, activees uniquement si l'admin clique sur le bouton correspondant.
     @GetMapping
-    public String list(@RequestParam(defaultValue = "1") Integer page, Model model) {
-        model.addAttribute("seances", seanceService.getList(page));
+    public String list(@RequestParam(defaultValue = "1") Integer page,
+                        @RequestParam(required = false) String q,
+                        @RequestParam(required = false) String filter,
+                        Model model) {
+        Page<Seance> seances;
+        if (StringUtils.hasText(q)) {
+            seances = seanceService.search(q, page);
+        } else if ("upcoming".equals(filter)) {
+            seances = seanceService.getUpcoming(page);
+        } else if ("past".equals(filter)) {
+            seances = seanceService.getPast(page);
+        } else {
+            seances = seanceService.getList(page);
+        }
+        model.addAttribute("seances", seances);
+        model.addAttribute("q", q);
+        model.addAttribute("filter", filter);
         return "admin/seances/list";
     }
 
